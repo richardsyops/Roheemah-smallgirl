@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roheemah ✦ Personal Page</title>
+    <style>
+        :root {
+            --wine: #722f37;
+            --wine-dark: #4a1e24;
+            --wine-light: #9e4b56;
+            --wine-pale: #f5e6e8;
+            --wine-glow: #c97b85;
+            --cream: #fdf8f5;
+            --gold: #d4a574;
+            --text: #3d1f24;
+            --text-light: #6b4a50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Helvetica Neue', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Background decorative circles */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(114, 47, 55, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(114, 47, 55, 0.06) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow:
+                0 25px 60px rgba(74, 30, 36, 0.12),
+                0 8px 20px rgba(74, 30, 36, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 35px 70px rgba(74, 30, 36, 0.16),
+                0 12px 28px rgba(74, 30, 36, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Top wine gradient bar */
+        .top-bar {
+            height: 6px;
+            background: linear-gradient(90deg, var(--wine-dark), var(--wine), var(--wine-glow), var(--wine), var(--wine-dark));
+            background-size: 200% 100%;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 40%, var(--wine-light) 100%);
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+            animation: heroDrift 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes heroDrift {
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate(2%, 1%) rotate(1deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-ring {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), inset 0 2px 10px rgba(255, 255, 255, 0.2);
+            animation: pulseRing 2.5s ease-in-out infinite;
+            backdrop-filter: blur(4px);
+        }
+
+        @keyframes pulseRing {
+            0%,
+            100% {
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), inset 0 2px 10px rgba(255, 255, 255, 0.2), 0 0 0 0 rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), inset 0 2px 10px rgba(255, 255, 255, 0.2), 0 0 0 15px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .avatar-initial {
+            font-size: 52px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            letter-spacing: -2px;
+            user-select: none;
+        }
+
+        .name-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .name-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 10px 22px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .location-badge:hover {
+            background: rgba(255, 255, 255, 0.28);
+            transform: scale(1.03);
+        }
+
+        .location-badge .pin-icon {
+            font-size: 16px;
+            animation: bouncePin 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bouncePin {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Main content */
+        .content {
+            padding: 45px 40px 50px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--wine-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--wine-light), transparent);
+            border-radius: 1px;
+        }
+
+        /* Cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #ffffff, #fdf6f7);
+            border-radius: 18px;
+            padding: 25px 22px;
+            text-align: center;
+            border: 1.5px solid rgba(114, 47, 55, 0.12);
+            transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(114, 47, 55, 0.05);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--wine), var(--wine-glow));
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(114, 47, 55, 0.28);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(114, 47, 55, 0.12);
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .info-card:hover .card-icon {
+            transform: scale(1.15) rotate(-3deg);
+        }
+
+        .card-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .card-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--wine-dark);
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        /* Color swatch section */
+        .color-section {
+            background: linear-gradient(135deg, #fdf6f7, #f9ecee);
+            border-radius: 18px;
+            padding: 25px 28px;
+            margin-bottom: 35px;
+            border: 1.5px solid rgba(114, 47, 55, 0.1);
+        }
+
+        .color-display {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 8px;
+        }
+
+        .swatch {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .swatch:hover {
+            transform: scale(1.12) rotate(2deg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .swatch-1 {
+            background: #722f37;
+        }
+        .swatch-2 {
+            background: #4a1e24;
+        }
+        .swatch-3 {
+            background: #9e4b56;
+        }
+        .swatch-4 {
+            background: #b3656e;
+        }
+        .swatch-5 {
+            background: #d48a8f;
+        }
+
+        .color-label-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--wine-dark);
+        }
+
+        .color-label-text span {
+            font-weight: 400;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Traits */
+        .traits-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .trait-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            background: #fff;
+            border-radius: 14px;
+            border: 1.5px solid rgba(114, 47, 55, 0.1);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .trait-item:hover {
+            border-color: rgba(114, 47, 55, 0.3);
+            background: #fdf6f7;
+            transform: translateX(4px);
+        }
+
+        .trait-emoji {
+            font-size: 26px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .trait-item:hover .trait-emoji {
+            transform: scale(1.2);
+        }
+
+        .trait-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .trait-sub {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 40px;
+            background: #fdf6f7;
+            border-top: 1px solid rgba(114, 47, 55, 0.08);
+            font-size: 13px;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .footer .heart {
+            color: var(--wine);
+            display: inline-block;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            40% {
+                transform: scale(1);
+            }
+            60% {
+                transform: scale(1.15);
+            }
+            80% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .hero {
+                padding: 40px 20px 35px;
+            }
+            .name-title {
+                font-size: 30px;
+            }
+            .content {
+                padding: 30px 20px 35px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .avatar-ring {
+                width: 90px;
+                height: 90px;
+            }
+            .avatar-initial {
+                font-size: 38px;
+            }
+            .traits-section {
+                grid-template-columns: 1fr 1fr;
+            }
+            .color-display {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .traits-section {
+                grid-template-columns: 1fr;
+            }
+            .name-title {
+                font-size: 26px;
+            }
+            .hero {
+                padding: 30px 15px 28px;
+            }
+        }
+
+        /* Confetti / sparkle animation on click */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: sparkleFloat 1s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.2) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <!-- Top gradient bar -->
+        <div class="top-bar"></div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="avatar-ring">
+                    <span class="avatar-initial">R</span>
+                </div>
+                <h1 class="name-title">Roheemah</h1>
+                <p class="name-subtitle">✦ A Glimpse of Me ✦</p>
+                <div class="location-badge">
+                    <span class="pin-icon">📍</span>
+                    <span>Atan Ota, Ogun State</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- About Cards -->
+            <div style="margin-bottom: 30px;">
+                <h2 class="section-title">About Me</h2>
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <span class="card-icon">🏠</span>
+                        <div class="card-label">Homebody</div>
+                        <div class="card-value">Stay-at-Home Lover</div>
+                        <div class="card-description">There's no place like home — cozy, safe, and perfectly mine.</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">🎨</span>
+                        <div class="card-label">Favorite Color</div>
+                        <div class="card-value">Wine 🍷</div>
+                        <div class="card-description">Rich, deep, and undeniably beautiful — just like wine itself.</div>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">😄</span>
+                        <div class="card-label">Personality</div>
+                        <div class="card-value">Playfully Disturbing</div>
+                        <div class="card-description">I love to tease and keep things fun — never a dull moment!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wine Color Section -->
+            <div class="color-section" id="wineColorSection">
+                <h2 class="section-title" style="margin-bottom: 16px;">My Favorite Color — Wine</h2>
+                <div class="color-display">
+                    <div class="color-swatches">
+                        <div class="swatch swatch-1" title="Wine #722F37" onclick="sparkle(event, '#722f37')"></div>
+                        <div class="swatch swatch-2" title="Deep Wine #4A1E24" onclick="sparkle(event, '#4a1e24')"></div>
+                        <div class="swatch swatch-3" title="Rose Wine #9E4B56" onclick="sparkle(event, '#9e4b56')"></div>
+                        <div class="swatch swatch-4" title="Soft Wine #B3656E" onclick="sparkle(event, '#b3656e')"></div>
+                        <div class="swatch swatch-5" title="Blush Wine #D48A8F" onclick="sparkle(event, '#d48a8f')"></div>
+                    </div>
+                    <div class="color-label-text">
+                        Wine <span>— bold, warm, and full of character. Just like me.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traits Section -->
+            <div>
+                <h2 class="section-title">What I'm About</h2>
+                <div class="traits-section">
+                    <div class="trait-item">
+                        <span class="trait-emoji">😴</span>
+                        <div>
+                            <div class="trait-text">Sleeping</div>
+                            <div class="trait-sub">Professional nap taker</div>
+                        </div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-emoji">👯‍♀️</span>
+                        <div>
+                            <div class="trait-text">My People</div>
+                            <div class="trait-sub">Nothing beats their company</div>
+                        </div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-emoji">😜</span>
+                        <div>
+                            <div class="trait-text">Disturbing</div>
+                            <div class="trait-sub">In the most loving way</div>
+                        </div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-emoji">🏡</span>
+                        <div>
+                            <div class="trait-text">Home Sweet Home</div>
+                            <div class="trait-sub">My happy place always</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Made with <span class="heart">❤</span> for Roheemah — the wine-loving, home-adoring, wonderfully disturbing soul ✨
+        </div>
+    </div>
+
+    <script>
+        // Sparkle effect when clicking on wine color swatches
+        function sparkle(event, color) {
+            const emojis = ['✨', '💫', '⭐', '🌟', '🍷', '💜'];
+            const sparkleCount = 8;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('span');
+                    el.className = 'sparkle';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    const rect = event.target.getBoundingClientRect();
+                    const x = rect.left + rect.width / 2 + (Math.random() - 0.5) * 80;
+                    const y = rect.top + rect.height / 2 + (Math.random() - 0.5) * 60;
+                    el.style.left = x + 'px';
+                    el.style.top = y + 'px';
+                    el.style.color = color;
+                    el.style.fontSize = (14 + Math.random() * 14) + 'px';
+                    document.body.appendChild(el);
+
+                    setTimeout(() => {
+                        el.remove();
+                    }, 1000);
+                }, i * 50);
+            }
+        }
+
+        // Click anywhere on the card to create a subtle ripple effect
+        document.getElementById('mainCard').addEventListener('click', function(e) {
+            // Only sparkle when clicking on non-interactive areas
+            if (!e.target.closest('.swatch') && !e.target.closest('.trait-item') && !e.target.closest('.info-card')) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                            position: absolute;
+                            left: ${x}px;
+                            top: ${y}px;
+                            width: 12px;
+                            height: 12px;
+                            border-radius: 50%;
+                            background: radial-gradient(circle, rgba(114,47,55,0.25) 0%, transparent 70%);
+                            pointer-events: none;
+                            transform: translate(-50%, -50%);
+                            animation: rippleOut 0.7s ease-out forwards;
+                            z-index: 10;
+                        `;
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 700);
+            }
+        });
+
+        // Add ripple animation dynamically
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+                    @keyframes rippleOut {
+                        0% { width: 12px; height: 12px; opacity: 1; }
+                        100% { width: 300px; height: 300px; opacity: 0; }
+                    }
+                `;
+        document.head.appendChild(styleSheet);
+
+        // Subtle floating animation for info cards on page load
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.info-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.15) + 's';
+                card.style.opacity = '0';
+                card.style.animation = 'fadeUp 0.6s ease-out forwards';
+                card.style.animationDelay = (index * 0.12) + 's';
+            });
+
+            const traits = document.querySelectorAll('.trait-item');
+            traits.forEach((trait, index) => {
+                trait.style.opacity = '0';
+                trait.style.animation = 'fadeUp 0.5s ease-out forwards';
+                trait.style.animationDelay = (0.5 + index * 0.1) + 's';
+            });
+        });
+
+        const fadeUpStyle = document.createElement('style');
+        fadeUpStyle.textContent = `
+                    @keyframes fadeUp {
+                        0% { opacity: 0; transform: translateY(20px); }
+                        100% { opacity: 1; transform: translateY(0); }
+                    }
+                `;
+        document.head.appendChild(fadeUpStyle);
+    </script>
+</body>
+</html>
