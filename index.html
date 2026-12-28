@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roheemah ✦ Personal Page</title>
+    <meta name="description" content="A personal page celebrating Roheemah with a warm, elegant visual design.">
     <style>
         :root {
             --wine: #722f37;
@@ -543,7 +544,15 @@
                 transform: translateY(-80px) scale(0.2) rotate(180deg);
             }
         }
-    </style>
+    @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  </style>
 </head>
 <body>
 
