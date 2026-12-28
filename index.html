@@ -672,6 +672,7 @@
     <script>
         // Sparkle effect when clicking on wine color swatches
         function sparkle(event, color) {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const emojis = ['✨', '💫', '⭐', '🌟', '🍷', '💜'];
             const sparkleCount = 8;
 
